@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapak Karier — Platform Kerja untuk UMKM Indonesia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f7f5;
+  --bg3:#efefeb;
+  --text:#0d0d0d;
+  --text2:#5a5a5a;
+  --text3:#9a9a9a;
+  --border:#e5e5e0;
+  --border2:#ccccC6;
+  --radius:14px;
+  --radius-sm:8px;
+  --radius-lg:20px;
+  --font-sans:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --transition:all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; background: none; }
+input, select, textarea { font-family: inherit; outline: none; }
+ul { list-style: none; padding: 0; }
+
+/* ===== PAGE SYSTEM ===== */
+.page { display: none; min-height: 100vh; }
+.page.active {
+  display: block;
+  animation: pageIn 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== NAV ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+}
+.logo {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  letter-spacing: -0.3px;
+  cursor: pointer;
+  color: var(--text);
+}
+.logo span { color: var(--text3); }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-link {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  padding: 7px 13px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.nav-link:hover { background: var(--bg2); color: var(--text); }
+.nav-link.active { color: var(--text); font-weight: 500; }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+}
+.btn-primary {
+  background: var(--text);
+  color: #fff;
+  border: 1.5px solid var(--text);
+}
+.btn-primary:hover { background: #222; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+}
+.btn-outline:hover { border-color: var(--text); background: var(--bg2); }
+.btn-lg { padding: 13px 28px; font-size: 14px; }
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+/* ===== HOME PAGE ===== */
+.hero {
+  padding: 88px 0 64px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 32px;
+  letter-spacing: 0.2px;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.25);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 2px rgba(34,197,94,0.25); }
+  50%      { box-shadow: 0 0 0 5px rgba(34,197,94,0.1); }
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(46px, 6.5vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 22px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero h1 em { font-style: italic; color: var(--text3); }
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 440px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  margin-top: 72px;
+  padding-top: 44px;
+  border-top: 1px solid var(--border);
+}
+.stat-item {
+  text-align: center;
+  padding: 0 36px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.stat-label { font-size: 12px; color: var(--text3); margin-top: 3px; }
+
+/* Features */
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.5vw, 44px);
+  letter-spacing: -1px;
+  line-height: 1.12;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.features { padding: 64px 0; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: 44px;
+}
+.feature-card {
+  background: var(--bg);
+  padding: 40px 32px;
+  transition: var(--transition);
+}
+.feature-card:hover { background: var(--bg2); }
+.feature-icon {
+  width: 44px; height: 44px;
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+}
+.feature-card h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.feature-card p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+/* Categories */
+.categories { padding: 0 0 64px; }
+.cat-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--bg);
+}
+.cat-pill:hover { border-color: var(--border2); color: var(--text); }
+.cat-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+.cat-count { font-size: 11px; opacity: 0.5; }
+
+/* CTA Banner */
+.cta-banner {
+  background: var(--text);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 64px;
+  flex-wrap: wrap;
+}
+.cta-banner h2 { font-family: var(--font-serif); font-size: 28px; letter-spacing: -0.5px; margin-bottom: 6px; }
+.cta-banner p { font-size: 13px; opacity: 0.6; }
+.btn-white { background: #fff; color: var(--text); border: none; }
+.btn-white:hover { background: #f0f0ec; transform: translateY(-1px); }
+
+/* ===== JOBS PAGE ===== */
+.jobs-page { padding: 44px 0 80px; }
+.jobs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.jobs-header-left h2 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  letter-spacing: -0.5px;
+}
+.jobs-header-left p { font-size: 13px; color: var(--text3); margin-top: 3px; }
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 18px;
+  min-width: 260px;
+  transition: var(--transition);
+}
+.search-bar:focus-within { border-color: var(--border2); background: var(--bg); }
+.search-bar input { background: none; border: none; font-size: 13px; color: var(--text); width: 100%; }
+.search-bar input::placeholder { color: var(--text3); }
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  align-items: center;
+}
+.filter-label { font-size: 12px; color: var(--text3); margin-right: 4px; }
+.filter-btn {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text2);
+  background: var(--bg);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+}
+.filter-btn:hover { border-color: var(--border2); color: var(--text); }
+.filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.jobs-grid { display: grid; gap: 10px; }
+.job-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.job-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+}
+.job-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.job-card-left { display: flex; align-items: flex-start; gap: 14px; }
+.biz-avatar {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.job-title { font-size: 15px; font-weight: 500; letter-spacing: -0.2px; margin-bottom: 3px; line-height: 1.3; }
+.biz-name { font-size: 12px; color: var(--text2); }
+.job-type-badge {
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.job-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.job-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.job-meta-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text3); }
+.job-salary {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg2);
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.new-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  padding: 3px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+}
+
+/* ===== DETAIL PAGE ===== */
+.job-detail { padding: 40px 0 80px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text2);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 32px;
+  border: 1px solid transparent;
+}
+.back-btn:hover { background: var(--bg2); color: var(--text); border-color: var(--border); }
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 44px;
+  align-items: start;
+}
+.detail-biz-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.detail-biz-avatar {
+  width: 48px; height: 48px;
+  border-radius: 13px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.detail-biz-name { font-size: 15px; font-weight: 500; }
+.detail-biz-loc { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.detail-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -1px;
+  line-height: 1.12;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.detail-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.detail-section { margin-bottom: 36px; }
+.detail-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+.detail-section p { font-size: 14px; color: var(--text2); line-height: 1.8; }
+.detail-req-list { display: grid; gap: 0; }
+.detail-req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.detail-req-item:last-child { border-bottom: none; }
+.req-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text3);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+/* Sidebar */
+.detail-sidebar {}
+.sidebar-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: sticky;
+  top: 76px;
+}
+.apply-main-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--text);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 18px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.1px;
+}
+.apply-main-btn:hover { background: #222; transform: translateY(-1px); }
+.apply-main-btn:active { transform: scale(0.98); }
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg2);
+  color: var(--text2);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 24px;
+  font-family: var(--font-sans);
+  border: 1.5px solid var(--border);
+}
+.save-btn:hover { border-color: var(--border2); color: var(--text); }
+.sidebar-divider { height: 1px; background: var(--border); margin: 0 0 20px; }
+.sidebar-info { display: grid; gap: 0; }
+.sidebar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-row:last-child { border-bottom: none; }
+.sidebar-row-label { font-size: 12px; color: var(--text3); }
+.sidebar-row-val { font-size: 13px; font-weight: 500; text-align: right; max-width: 180px; }
+.about-biz-sidebar { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.about-biz-sidebar h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.about-biz-sidebar p { font-size: 12px; color: var(--text2); line-height: 1.7; }
+
+/* ===== POST PAGE ===== */
+.post-page { padding: 64px 0 80px; }
+.post-container { max-width: 620px; margin: 0 auto; }
+.post-header { margin-bottom: 48px; }
+.post-form { display: grid; gap: 22px; }
+.form-group { display: grid; gap: 8px; }
+.form-label { font-size: 12px; font-weight: 500; color: var(--text2); }
+.form-optional { font-size: 11px; color: var(--text3); font-weight: 400; margin-left: 3px; }
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  transition: var(--transition);
+  font-family: var(--font-sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--text);
+  box-shadow: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text3); }
+.form-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.form-hint { font-size: 11px; color: var(--text3); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-submit {
+  padding: 15px 32px;
+  background: var(--text);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  width: 100%;
+}
+.form-submit:hover { background: #222; transform: translateY(-1px); }
+.form-submit:active { transform: scale(0.98); }
+
+/* ===== DASHBOARD ===== */
+.dashboard { padding: 44px 0 80px; }
+.dash-header { margin-bottom: 36px; }
+.dash-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px;
+  width: fit-content;
+  margin-bottom: 36px;
+}
+.dash-tab {
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+}
+.dash-tab.active { background: var(--text); color: #fff; font-weight: 500; }
+.dash-section { display: none; }
+.dash-section.active { display: block; }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.stat-card {
+  padding: 22px 20px;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.stat-card-num {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.stat-card-label { font-size: 12px; color: var(--text3); }
+.list-title { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 14px; }
+.applied-list { display: grid; gap: 8px; margin-bottom: 32px; }
+.applied-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.applied-card:hover { border-color: var(--border2); background: var(--bg2); }
+.applied-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.applied-info { flex: 1; }
+.applied-title { font-size: 13px; font-weight: 500; }
+.applied-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.status-badge {
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.s-interview { background: #dcfce7; color: #166534; }
+.s-review    { background: #fef9c3; color: #a16207; }
+.s-applied   { background: var(--bg3); color: var(--text3); }
+.saved-list { display: grid; gap: 8px; }
+.saved-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.saved-card:hover { border-color: var(--border2); background: var(--bg2); }
+.saved-info { flex: 1; }
+.saved-title { font-size: 13px; font-weight: 500; }
+.saved-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.saved-actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 30px; height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 12px;
+}
+.icon-btn:hover { background: var(--bg3); border-color: var(--border2); }
+.posted-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 10px;
+  transition: var(--transition);
+}
+.posted-card:hover { border-color: var(--border2); }
+.posted-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.posted-title { font-size: 14px; font-weight: 500; }
+.posted-meta { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.posted-nums { display: flex; gap: 24px; }
+.posted-num { text-align: center; }
+.posted-num-val { font-family: var(--font-serif); font-size: 22px; color: var(--text); }
+.posted-num-label { font-size: 11px; color: var(--text3); }
+.applicants { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 2px; }
+.applicant-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.applicant-row:last-child { border-bottom: none; }
+.applicant-av {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+.applicant-info { flex: 1; }
+.applicant-name { font-size: 13px; font-weight: 500; }
+.applicant-meta { font-size: 11px; color: var(--text3); }
+.view-btn {
+  padding: 5px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+  color: var(--text2);
+}
+.view-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 9999;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .sidebar-card { position: static; }
+}
+@media (max-width: 700px) {
+  .nav-inner { padding: 0 16px; }
+  .container { padding: 0 16px; }
+  .nav-links { display: none; }
+  .hero { padding: 56px 0 40px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1px; }
+  .hero-stats { flex-direction: column; gap: 20px; align-items: center; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 16px; width: 100%; max-width: 220px; }
+  .stat-item:last-child { border-bottom: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .cta-banner { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  .posted-top { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goTo('home')">Lapak<span>Karier</span></div>
+    <div class="nav-links">
+      <div class="nav-link active" id="nl-home" onclick="goTo('home')">Beranda</div>
+      <div class="nav-link" id="nl-jobs" onclick="goTo('jobs')">Cari Kerja</div>
+      <div class="nav-link" id="nl-post" onclick="goTo('post')">Pasang Lowongan</div>
+      <div class="nav-link" id="nl-dashboard" onclick="goTo('dashboard')">Dashboard</div>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-primary" onclick="goTo('jobs')">Mulai Cari &#8594;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HOME ========== -->
+<div id="page-home" class="page active">
+  <div class="container">
+
+    <section class="hero">
+      <div class="hero-badge">
+        <div class="live-dot"></div>
+        Platform Kerja untuk UMKM Indonesia
+      </div>
+      <h1>Temukan Kerja<br>yang <em>Pas Buat</em> Kamu</h1>
+      <p class="hero-sub">Lapak Karier menghubungkan pencari kerja dengan usaha kecil dan menengah di seluruh Indonesia. Sederhana dan Cepat!</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="goTo('jobs')">&#128269; Cari Kerja</button>
+        <button class="btn btn-outline btn-lg" onclick="goTo('post')">&#10024; Pasang Lowongan</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Lowongan Aktif</div></div>
+        <div class="stat-item"><div class="stat-num">3.4K</div><div class="stat-label">UMKM Terdaftar</div></div>
+        <div class="stat-item"><div class="stat-num">89K+</div><div class="stat-label">Pencari Kerja</div></div>
+        <div class="stat-item"><div class="stat-num">34 Kota</div><div class="stat-label">Di Seluruh Indonesia</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="features">
+      <div class="section-eyebrow">Mengapa Lapak Karier?</div>
+      <div class="section-title">Dirancang untuk<br>semua orang</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>Proses Cepat</h3>
+          <p>Lamar kerja dalam hitungan menit. Tidak perlu CV panjang, tidak perlu formulir yang bikin pusing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127968;</div>
+          <h3>Lokal &amp; Dekat</h3>
+          <p>Temukan peluang di kotamu sendiri. UMKM yang butuh karyawan ada di sini, bukan perusahaan besar saja.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129309;</div>
+          <h3>Tanpa Intimidasi</h3>
+          <p>Desain ramah dan mudah dipahami. Cocok untuk fresh graduate maupun pekerja yang ingin ganti suasana.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="section-eyebrow">Jelajahi Kategori</div>
+      <div class="section-title">Ada banyak pilihan<br>untukmu</div>
+      <div class="cat-grid" id="cat-grid">
+        <div class="cat-pill active" onclick="filterCat(this,'Semua')">&#127869; F&amp;B <span class="cat-count">4.2K</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Retail')">&#128717; Retail <span class="cat-count">2.8K</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Jasa')">&#128295; Jasa <span class="cat-count">3.1K</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Digital')">&#128187; Digital <span class="cat-count">1.5K</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Transportasi')">&#128664; Transportasi <span class="cat-count">890</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Kesehatan')">&#127973; Kesehatan <span class="cat-count">620</span></div>
+        <div class="cat-pill" onclick="filterCat(this,'Pendidikan')">&#128218; Pendidikan <span class="cat-count">410</span></div>
+      </div>
+      <div style="margin-top:32px;">
+        <button class="btn btn-outline" onclick="goTo('jobs')">Lihat semua lowongan &#8594;</button>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h2>Punya UMKM? Butuh karyawan?</h2>
+        <p>Pasang lowongan hanya dengan 10k. Proses mudah, pelamar langsung masuk.</p>
+      </div>
+      <button class="btn btn-white btn-lg" onclick="goTo('post')">Pasang Lowongan &#8594;</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== JOBS ========== -->
+<div id="page-jobs" class="page">
+  <div class="container">
+    <div class="jobs-page">
+      <div class="jobs-header">
+        <div class="jobs-header-left">
+          <h2>Cari Kerja</h2>
+          <p id="job-count-label">Menampilkan semua lowongan</p>
+        </div>
+        <div class="search-bar">
+          <span style="font-size:14px;color:var(--text3);">&#128269;</span>
+          <input type="text" placeholder="Cari posisi, kota..." id="search-input" oninput="filterJobs()">
+        </div>
+      </div>
+      <div class="filters">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" onclick="setFilter(this,'type','Semua')">Semua Tipe</button>
+        <button class="filter-btn" onclick="setFilter(this,'type','Full-time')">Full-time</button>
+        <button class="filter-btn" onclick="setFilter(this,'type','Part-time')">Part-time</button>
+        <button class="filter-btn" onclick="setFilter(this,'type','Freelance')">Freelance</button>
+        <button class="filter-btn" onclick="setFilter(this,'type','Magang')">Magang</button>
+      </div>
+      <div class="jobs-grid" id="job-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DETAIL ========== -->
+<div id="page-detail" class="page">
+  <div class="container">
+    <div class="job-detail">
+      <div class="back-btn" onclick="goTo('jobs')">&#8592; Kembali ke Lowongan</div>
+      <div class="detail-layout" id="detail-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== POST ========== -->
+<div id="page-post" class="page">
+  <div class="container">
+    <div class="post-page">
+      <div class="post-container">
+        <div class="post-header">
+          <div class="section-eyebrow">Untuk Pemilik UMKM</div>
+          <div class="section-title">Pasang Lowongan<br>dalam 2 Menit</div>
+          <p style="font-size:14px;color:var(--text2);margin-top:12px;line-height:1.7;font-weight:300;">Sesederhana posting di media sosial. Isi form di bawah dan lowonganmu langsung tayang.</p>
+        </div>
+        <div class="post-form">
+          <div class="form-group">
+            <label class="form-label">Nama Usaha</label>
+            <input class="form-input" type="text" placeholder="Contoh: Warung Makan Bu Sari, Toko Batik Nusantara...">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Posisi yang Dibutuhkan</label>
+              <input class="form-input" type="text" placeholder="Contoh: Kasir, Cook Helper, SPG...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tipe Kerja</label>
+              <select class="form-select">
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Freelance</option>
+                <option>Magang</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Pekerjaan</label>
+            <textarea class="form-textarea" placeholder="Ceritakan pekerjaan ini. Apa yang harus dilakukan? Jam kerja seperti apa? Suasana kerjanya gimana?"></textarea>
+            <span class="form-hint">Tulis dengan bahasa santai, tidak perlu formal &#128522;</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Persyaratan</label>
+            <textarea class="form-textarea" placeholder="Contoh: Jujur, mau belajar, minimal SMA/SMK, diutamakan yang berpengalaman..." style="min-height:80px;"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kota / Lokasi</label>
+              <input class="form-input" type="text" placeholder="Contoh: Bandung, Jawa Barat">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori Usaha</label>
+              <select class="form-select">
+                <option>F&amp;B / Kuliner</option>
+                <option>Retail / Toko</option>
+                <option>Jasa &amp; Servis</option>
+                <option>Digital &amp; Kreatif</option>
+                <option>Transportasi</option>
+                <option>Pendidikan</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gaji <span class="form-optional">(opsional)</span></label>
+            <input class="form-input" type="text" placeholder="Contoh: Rp 3.500.000/bulan, atau Rp 80K/hari">
+            <span class="form-hint">&#128161; Mencantumkan gaji membuat lowonganmu 3x lebih banyak dilihat</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tentang Usahamu <span class="form-optional">(opsional)</span></label>
+            <textarea class="form-textarea" placeholder="Ceritakan usahamu. Sudah berapa lama? Produk atau jasamu apa? Suasana kerja seperti apa?" style="min-height:80px;"></textarea>
+          </div>
+          <button class="form-submit" onclick="handlePost()">Pasang Lowongan Sekarang &#10024;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div id="page-dashboard" class="page">
+  <div class="container">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div class="section-eyebrow">Dashboard</div>
+        <div class="section-title">Halo, Taqi &#128075;</div>
+        <p style="font-size:14px;color:var(--text2);margin-top:8px;">Pantau semua aktivitasmu di sini.</p>
+      </div>
+      <div class="dash-tabs">
+        <div class="dash-tab active" onclick="switchTab(this,'seeker')">Pencari Kerja</div>
+        <div class="dash-tab" onclick="switchTab(this,'umkm')">Pemilik UMKM</div>
+      </div>
+
+      <!-- Seeker -->
+      <div class="dash-section active" id="section-seeker">
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-card-num">8</div><div class="stat-card-label">Lamaran Terkirim</div></div>
+          <div class="stat-card"><div class="stat-card-num">3</div><div class="stat-card-label">Dalam Review</div></div>
+          <div class="stat-card"><div class="stat-card-num">5</div><div class="stat-card-label">Lowongan Disimpan</div></div>
+        </div>
+        <div class="list-title">Lamaran Terbaru</div>
+        <div class="applied-list">
+          <div class="applied-card">
+            <div class="applied-icon">&#9749;</div>
+            <div class="applied-info"><div class="applied-title">Barista</div><div class="applied-sub">Kopi Kenangan &middot; Yogyakarta</div></div>
+            <div class="status-badge s-interview">Interview &#127881;</div>
+          </div>
+          <div class="applied-card">
+            <div class="applied-icon">&#128717;</div>
+            <div class="applied-info"><div class="applied-title">Pramuniaga</div><div class="applied-sub">Batik Nusantara &middot; Solo</div></div>
+            <div class="status-badge s-review">Dalam Review</div>
+          </div>
+          <div class="applied-card">
+            <div class="applied-icon">&#128664;</div>
+            <div class="applied-info"><div class="applied-title">Driver Antar Barang</div><div class="applied-sub">Laundry Express &middot; Bekasi</div></div>
+            <div class="status-badge s-applied">Terkirim</div>
+          </div>
+        </div>
+        <div class="list-title">Lowongan Tersimpan</div>
+        <div class="saved-list">
+          <div class="saved-card" onclick="openDetail(0)">
+            <div style="font-size:20px;">&#9749;</div>
+            <div class="saved-info"><div class="saved-title">Barista Full-time</div><div class="saved-sub">Kopi Kenangan &middot; Yogyakarta</div></div>
+            <div class="saved-actions">
+              <div class="icon-btn" title="Lamar">&#8594;</div>
+              <div class="icon-btn" title="Hapus" onclick="event.stopPropagation();showToast('Dihapus dari simpanan')">&#10005;</div>
+            </div>
+          </div>
+          <div class="saved-card" onclick="openDetail(1)">
+            <div style="font-size:20px;">&#128241;</div>
+            <div class="saved-info"><div class="saved-title">Admin Media Sosial</div><div class="saved-sub">Bakso Pak Heru &middot; Semarang</div></div>
+            <div class="saved-actions">
+              <div class="icon-btn">&#8594;</div>
+              <div class="icon-btn" onclick="event.stopPropagation();showToast('Dihapus dari simpanan')">&#10005;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UMKM -->
+      <div class="dash-section" id="section-umkm">
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-card-num">3</div><div class="stat-card-label">Lowongan Aktif</div></div>
+          <div class="stat-card"><div class="stat-card-num">47</div><div class="stat-card-label">Total Pelamar</div></div>
+          <div class="stat-card"><div class="stat-card-num">1.2K</div><div class="stat-card-label">Dilihat Bulan Ini</div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div class="list-title" style="margin:0;">Lowongan Dipasang</div>
+          <button class="btn btn-primary" onclick="goTo('post')" style="font-size:12px;padding:8px 16px;">+ Pasang Baru</button>
+        </div>
+        <div class="posted-card">
+          <div class="posted-top">
+            <div>
+              <div class="posted-title">Kasir Part-time</div>
+              <div class="posted-meta">Dipasang 3 hari lalu &middot; <span style="color:#22c55e;">Aktif</span></div>
+            </div>
+            <div class="posted-nums">
+              <div class="posted-num"><div class="posted-num-val">18</div><div class="posted-num-label">Pelamar</div></div>
+              <div class="posted-num"><div class="posted-num-val">340</div><div class="posted-num-label">Dilihat</div></div>
+            </div>
+          </div>
+          <div class="applicants">
+            <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Pelamar Terbaru</div>
+            <div class="applicant-row">
+              <div class="applicant-av">SS</div>
+              <div class="applicant-info"><div class="applicant-name">Siti Sarafah</div><div class="applicant-meta">Fresh graduate &middot; Jakarta</div></div>
+              <button class="view-btn" onclick="showToast('Membuka profil pelamar...')">Lihat Profil</button>
+            </div>
+            <div class="applicant-row">
+              <div class="applicant-av">RH</div>
+              <div class="applicant-info"><div class="applicant-name">Rizky Hermawan</div><div class="applicant-meta">1 tahun pengalaman &middot; Depok</div></div>
+              <button class="view-btn" onclick="showToast('Membuka profil pelamar...')">Lihat Profil</button>
+            </div>
+          </div>
+        </div>
+        <div class="posted-card">
+          <div class="posted-top">
+            <div>
+              <div class="posted-title">Cook Helper</div>
+              <div class="posted-meta">Dipasang 1 minggu lalu &middot; <span style="color:#22c55e;">Aktif</span></div>
+            </div>
+            <div class="posted-nums">
+              <div class="posted-num"><div class="posted-num-val">29</div><div class="posted-num-label">Pelamar</div></div>
+              <div class="posted-num"><div class="posted-num-val">680</div><div class="posted-num-label">Dilihat</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+var jobs = [
+  {
+    emoji:'&#9749;', title:'Barista Full-time', biz:'Kopi Kenangan', loc:'Yogyakarta',
+    type:'Full-time', cat:'F&B', salary:'Rp 3.500.000/bln', isNew:true,
+    desc:'Kami mencari barista yang bersemangat dan mau terus belajar. Kopi yang bagus dimulai dari orang yang semangat. Kamu tidak harus sudah jago  yang penting mau berkembang!',
+    req:['Minimal SMA / SMK sederajat','Mau belajar membuat kopi espresso','Komunikatif dan ramah kepada pelanggan','Bisa kerja shift (pagi atau sore)','Jujur dan bisa diandalkan'],
+    about:'Kopi Kenangan adalah jaringan kopi kekinian yang sudah hadir di 30+ kota. Kami percaya kopi yang enak bisa bikin hari siapapun lebih baik.',
+    hours:'08.00–17.00 atau 13.00–22.00'
+  },
+  {
+    emoji:'&#128241;', title:'Admin Media Sosial', biz:'Bakso Pak Heru', loc:'Semarang',
+    type:'Part-time', cat:'Digital', salary:'Rp 1.800.000/bln', isNew:true,
+    desc:'Bakso Pak Heru butuh teman kreatif yang bisa bantu kelola media sosial. Tugasnya foto produk, bikin konten Reels, dan balas komentar atau DM pelanggan.',
+    req:['Aktif di Instagram dan TikTok','Bisa foto dan video makanan yang menarik','Punya smartphone dengan kamera oke','Tidak harus berpengalaman, yang penting kreatif'],
+    about:'Bakso Pak Heru sudah 15 tahun melayani warga Semarang. Kami sedang berkembang dan butuh bantuan ekstra buat go digital.',
+    hours:'Fleksibel, sebagian bisa WFH'
+  },
+  {
+    emoji:'&#128717;', title:'Pramuniaga Toko', biz:'Batik Warna Nusantara', loc:'Solo',
+    type:'Full-time', cat:'Retail', salary:'Rp 2.800.000/bln', isNew:false,
+    desc:'Melayani pelanggan di toko batik kami yang nyaman di pusat kota Solo. Tidak perlu pengalaman, yang penting kamu ramah dan suka dengan budaya batik!',
+    req:['Penampilan rapi dan sopan','Bisa komunikasi dengan baik dalam bahasa Indonesia dan sedikit bahasa Jawa','Jujur dan bertanggung jawab','Diutamakan berdomisili di Solo atau sekitarnya'],
+    about:'Batik Warna Nusantara adalah toko batik keluarga yang sudah berdiri sejak 1998. Kami menjual batik tulis dan cap berkualitas dari pengrajin lokal.',
+    hours:'09.00–18.00, Senin sampai Sabtu'
+  },
+  {
+    emoji:'&#128295;', title:'Teknisi AC & Elektronik', biz:'Toko Jaya Teknik', loc:'Surabaya',
+    type:'Freelance', cat:'Jasa', salary:'Rp 80K–120K/hari', isNew:false,
+    desc:'Kami butuh teknisi lepas yang bisa servis AC, kulkas, dan peralatan elektronik rumah tangga. Kerja fleksibel, bisa ambil order sesuai kemampuan.',
+    req:['Pengalaman servis elektronik minimal 1 tahun','Punya SIM C dan kendaraan sendiri','Jujur dan bisa diandalkan','Siap kerja mobile ke rumah pelanggan'],
+    about:'Toko Jaya Teknik adalah bengkel elektronik terpercaya di Surabaya Barat. Berdiri sejak 2010 dengan ratusan pelanggan setia.',
+    hours:'On-call, jadwal fleksibel'
+  },
+  {
+    emoji:'&#127836;', title:'Cook Helper / Asisten Dapur', biz:'Warung Padang Bu Ani', loc:'Jakarta Selatan',
+    type:'Full-time', cat:'F&B', salary:'Rp 2.500.000/bln', isNew:false,
+    desc:'Membantu koki utama mempersiapkan bahan masakan dan menjaga kebersihan dapur. Tempat kerja nyaman, makan gratis, dan tim yang solid.',
+    req:['Sehat jasmani dan rohani','Tidak alergi masakan berbumbu','Mau bekerja keras dan cepat belajar','Pengalaman di dapur diutamakan tapi bukan keharusan'],
+    about:'Warung Padang Bu Ani sudah 20 tahun menjadi favorit warga Pancoran. Menu autentik Minang yang sudah punya ribuan pelanggan tetap.',
+    hours:'06.00–15.00, setiap hari'
+  },
+  {
+    emoji:'&#128664;', title:'Driver Antar-Jemput Laundry', biz:'Laundry Kilat Express', loc:'Bekasi',
+    type:'Part-time', cat:'Transportasi', salary:'Rp 80.000/hari', isNew:true,
+    desc:'Mengantar dan menjemput cucian pelanggan menggunakan motor. Area kerja di sekitar Bekasi Barat dan Bekasi Utara. Jadwal bisa diatur bareng.',
+    req:['Punya SIM C yang masih berlaku','Hafal jalan di area Bekasi','Punya motor sendiri (diutamakan)','Jujur, tepat waktu, dan ramah'],
+    about:'Laundry Kilat Express adalah layanan laundry antar-jemput yang melayani area Bekasi dan Cikarang. Tumbuh cepat sejak 2021.',
+    hours:'08.00–17.00, 5 hari kerja'
+  },
+];
+
+var activeFilter = { type: 'Semua' };
+var activeToast = null;
+
+// ===== ROUTING =====
+function goTo(page, idx) {
+  if (page === 'detail' && idx !== undefined) renderDetail(idx);
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(function(l){ l.classList.remove('active'); });
+  var nl = document.getElementById('nl-' + page);
+  if (nl) nl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openDetail(idx) { goTo('detail', idx); }
+
+// ===== JOBS =====
+function renderJobs(list) {
+  var el = document.getElementById('job-list');
+  if (!list) list = jobs;
+  document.getElementById('job-count-label').textContent = list.length + ' lowongan ditemukan';
+  if (list.length === 0) {
+    el.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--text3);font-size:14px;">Tidak ada lowongan yang cocok. Coba kata kunci lain.</div>';
+    return;
+  }
+  el.innerHTML = list.map(function(j, i) {
+    return '<div class="job-card" onclick="openDetail(' + jobs.indexOf(j) + ')">' +
+      '<div class="job-card-top">' +
+        '<div class="job-card-left">' +
+          '<div class="biz-avatar">' + j.emoji + '</div>' +
+          '<div>' +
+            '<div class="job-title">' + j.title + (j.isNew ? ' <span class="new-badge">Baru</span>' : '') + '</div>' +
+            '<div class="biz-name">' + j.biz + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="job-type-badge">' + j.type + '</div>' +
+      '</div>' +
+      '<div class="job-card-bottom">' +
+        '<div class="job-meta">' +
+          '<div class="job-meta-item">&#128205; ' + j.loc + '</div>' +
+          '<div class="job-meta-item">&#128197; ' + j.cat + '</div>' +
+        '</div>' +
+        (j.salary ? '<div class="job-salary">' + j.salary + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function filterJobs() {
+  var q = (document.getElementById('search-input').value || '').toLowerCase();
+  var filtered = jobs.filter(function(j) {
+    var matchQ = !q || (j.title+j.biz+j.loc+j.cat).toLowerCase().indexOf(q) > -1;
+    var matchType = activeFilter.type === 'Semua' || j.type === activeFilter.type;
+    return matchQ && matchType;
+  });
+  renderJobs(filtered);
+}
+
+function setFilter(el, key, val) {
+  activeFilter[key] = val;
+  var group = el.parentElement.querySelectorAll('.filter-btn');
+  group.forEach(function(b){ b.classList.remove('active'); });
+  el.classList.add('active');
+  filterJobs();
+}
+
+// ===== DETAIL =====
+function renderDetail(i) {
+  var j = jobs[i];
+  document.getElementById('detail-content').innerHTML =
+    '<div class="detail-main">' +
+      '<div class="detail-biz-row">' +
+        '<div class="detail-biz-avatar">' + j.emoji + '</div>' +
+        '<div><div class="detail-biz-name">' + j.biz + '</div><div class="detail-biz-loc">&#128205; ' + j.loc + '</div></div>' +
+      '</div>' +
+      '<div class="detail-title">' + j.title + '</div>' +
+      '<div class="detail-tags">' +
+        '<div class="detail-tag">&#128337; ' + j.type + '</div>' +
+        '<div class="detail-tag">&#128205; ' + j.loc + '</div>' +
+        '<div class="detail-tag">&#128197; ' + j.cat + '</div>' +
+        (j.hours ? '<div class="detail-tag">&#128336; ' + j.hours + '</div>' : '') +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">Tentang Pekerjaan Ini</div>' +
+        '<p>' + j.desc + '</p>' +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">Yang Kami Cari</div>' +
+        '<div class="detail-req-list">' +
+          j.req.map(function(r){ return '<div class="detail-req-item"><div class="req-dot"></div>' + r + '</div>'; }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-section">' +
+        '<div class="detail-section-title">Tentang ' + j.biz + '</div>' +
+        '<p>' + j.about + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="detail-sidebar">' +
+      '<div class="sidebar-card">' +
+        '<button class="apply-main-btn" onclick="showToast(\'Lamaran berhasil dikirim! &#127881;\')">Lamar Sekarang</button>' +
+        '<button class="save-btn" onclick="showToast(\'Disimpan ke dashboard\')">&#9825; Simpan Lowongan</button>' +
+        '<div class="sidebar-divider"></div>' +
+        '<div class="sidebar-info">' +
+          '<div class="sidebar-row"><span class="sidebar-row-label">Gaji</span><span class="sidebar-row-val">' + (j.salary || 'Bisa Nego') + '</span></div>' +
+          '<div class="sidebar-row"><span class="sidebar-row-label">Tipe Kerja</span><span class="sidebar-row-val">' + j.type + '</span></div>' +
+          '<div class="sidebar-row"><span class="sidebar-row-label">Lokasi</span><span class="sidebar-row-val">' + j.loc + '</span></div>' +
+          '<div class="sidebar-row"><span class="sidebar-row-label">Jam Kerja</span><span class="sidebar-row-val">' + (j.hours || 'Fleksibel') + '</span></div>' +
+        '</div>' +
+        '<div class="about-biz-sidebar">' +
+          '<h4>Tentang Perusahaan</h4>' +
+          '<p>' + j.about + '</p>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+// ===== CATEGORY (HOME) =====
+function filterCat(el) {
+  document.querySelectorAll('.cat-pill').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// ===== DASHBOARD TABS =====
+function switchTab(el, section) {
+  document.querySelectorAll('.dash-tab').forEach(function(t){ t.classList.remove('active'); });
+  el.classList.add('active');
+  document.querySelectorAll('.dash-section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('section-' + section).classList.add('active');
+}
+
+// ===== POST =====
+function handlePost() {
+  showToast('Lowongan berhasil dipasang! &#10024;');
+  setTimeout(function(){ goTo('dashboard'); }, 1400);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  if (activeToast) clearTimeout(activeToast);
+  activeToast = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+// INIT
+renderJobs();
+</script>
+</body>
+</html>
